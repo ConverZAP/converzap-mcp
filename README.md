@@ -11,7 +11,7 @@ The server exposes a ConverZAP workspace as [MCP](https://modelcontextprotocol.i
 
 ## Tools
 
-41 tools in three groups. Read tools are safe to call freely. Write tools only appear with the write permissions granted on the connection, support a `dry_run` mode that runs every rule without executing, and the ones that reach a real person (messages, campaigns, turning an agent or automation on) are marked **external** so the assistant confirms first. Text written by contacts comes back marked as untrusted content.
+44 tools in three groups (server version 1.11.0, same as the [public API](https://developers.converzap.com)). Read tools are safe to call freely. Write tools only appear with the write permissions granted on the connection, support a `dry_run` mode that runs every rule without executing, and the ones that reach a real person (messages, campaigns, turning an agent or automation on) are marked **external** so the assistant confirms first. Text written by contacts comes back marked as untrusted content.
 
 ### Read
 
@@ -21,7 +21,9 @@ The server exposes a ConverZAP workspace as [MCP](https://modelcontextprotocol.i
 | `find_contacts` | Search contacts by name (accent-insensitive), phone (with or without the Brazilian 9th digit), e-mail or label |
 | `get_contact` | Full contact card with recent conversations and open deals |
 | `list_conversations` | List inbox conversations (open, awaiting a human, waiting for a reply…) |
-| `read_conversation` | Read a conversation's messages and state, incl. the 24-hour window |
+| `read_conversation` | Read a conversation's messages and state, incl. the 24-hour window and the text of audios/images when ready |
+| `transcribe_message` | Transcribe a received audio or describe an image/document (uses the account's AI on the first call, then cached) |
+| `view_image` | Look at a received image (returned as image content for the assistant) |
 | `list_templates` | WhatsApp templates with their variables and the numbers (`channels`) each one works on |
 | `get_results` | Inbox report, campaign and automation results |
 | `get_approval` | Check an action waiting for a person to approve it in the app |
@@ -30,7 +32,7 @@ The server exposes a ConverZAP workspace as [MCP](https://modelcontextprotocol.i
 
 | Tool | Type | What it does |
 |---|---|---|
-| `send_message` | write · external | Send text or an approved template — in a conversation, or to a contact with no conversation yet |
+| `send_message` | write · external | Send text, a file (PDF, image, audio, video) or an approved template — in a conversation, or to a contact with no conversation yet |
 | `schedule_message` | write · external | Schedule a message for later |
 | `update_conversation` | write | Assign, resolve, reopen, snooze, label, add notes, hand over to/from the AI agent |
 | `upsert_contact` | write | Create or update a contact |
@@ -52,6 +54,7 @@ Lets the assistant set the account up for the owner: research the business, writ
 | `create_agent` · `get_agent` · `update_agent` | Create, read and adjust an AI agent (draft) — incl. hand-back to the agent after the team |
 | `test_agent` | Test the agent in the simulator |
 | `publish_agent` · `discard_draft` · `activate_agent` | Publish or discard the draft, turn the agent on or off |
+| `set_agent_test_mode` | Test mode: the live agent answers only a list of test numbers before going out to every customer |
 | `set_agent_followup` · `set_agent_scheduling` | Follow-up when the customer goes quiet; scheduling and meeting reminders |
 | `get_agent_report` | AI agents' results |
 | `get_pipeline_context` · `apply_pipeline` · `set_operator` | Design and apply the pipeline; turn the pipeline operator on or off |

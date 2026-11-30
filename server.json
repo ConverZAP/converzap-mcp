@@ -3,7 +3,7 @@
   "name": "com.converzap/mcp",
   "title": "ConverZAP — WhatsApp (official API)",
   "description": "WhatsApp CRM on the official Meta API: inbox, contacts, deals, campaigns, automations, AI agents.",
-  "version": "1.7.0",
+  "version": "1.11.0",
   "websiteUrl": "https://converzap.com/solucoes/mcp-whatsapp/",
   "repository": {
     "url": "https://github.com/ConverZAP/converzap-mcp",
