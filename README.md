@@ -11,7 +11,7 @@ The server exposes a ConverZAP workspace as [MCP](https://modelcontextprotocol.i
 
 ## Tools
 
-44 tools in three groups (server version 1.11.0, same as the [public API](https://developers.converzap.com)). Read tools are safe to call freely. Write tools only appear with the write permissions granted on the connection, support a `dry_run` mode that runs every rule without executing, and the ones that reach a real person (messages, campaigns, turning an agent or automation on) are marked **external** so the assistant confirms first. Text written by contacts comes back marked as untrusted content.
+44 tools in three groups (server version 1.12.0, same as the [public API](https://developers.converzap.com)). Read tools are safe to call freely. Write tools only appear with the write permissions granted on the connection, support a `dry_run` mode that runs every rule without executing, and the ones that reach a real person (messages, campaigns, turning an agent or automation on) are marked **external** so the assistant confirms first. Text written by contacts comes back marked as untrusted content.
 
 ### Read
 
@@ -68,6 +68,15 @@ Lets the assistant set the account up for the owner: research the business, writ
 
 - A ConverZAP account on a plan that includes the public API.
 - Either an **API key** (`czk_live_…`) created in the app under **Settings → Public API**, or an account to sign in with via **OAuth**. Access is scoped to the member's role; on the free trial it is **read-only**.
+
+## Protocol
+
+Streamable HTTP at `https://mcp.converzap.com`, stateless. Both protocol eras are served on the same URL:
+
+- **2026-07-28** (no handshake): send `_meta["io.modelcontextprotocol/protocolVersion"]` on every request plus the `MCP-Protocol-Version`, `Mcp-Method` and `Mcp-Name` headers; `server/discover` is supported and list results carry `ttlMs`/`cacheScope: "private"`.
+- **2025-11-25 / 2025-06-18** (`initialize` handshake): unchanged, used by today's clients.
+
+OAuth 2.1 with PKCE (S256): Client ID Metadata Documents (an https `client_id` pointing to your client's metadata) or dynamic client registration; the authorization response includes `iss` (RFC 9207).
 
 ## Connect
 
