@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "converzap": {
+      "type": "http",
+      "url": "https://mcp.converzap.com"
+    }
+  }
+}
