@@ -12,7 +12,7 @@ The server exposes a ConverZAP workspace as [MCP](https://modelcontextprotocol.i
 
 ## Tools
 
-44 tools in three groups (server version 1.12.0, same as the [public API](https://developers.converzap.com)). Read tools are safe to call freely. Write tools only appear with the write permissions granted on the connection, support a `dry_run` mode that runs every rule without executing, and the ones that reach a real person (messages, campaigns, turning an agent or automation on) are marked **external** so the assistant confirms first. Text written by contacts comes back marked as untrusted content.
+46 tools in three groups (server version 1.13.0, same as the [public API](https://developers.converzap.com)). Read tools are safe to call freely. Write tools only appear with the write permissions granted on the connection, support a `dry_run` mode that runs every rule without executing, and the ones that reach a real person (messages, campaigns, turning an agent or automation on) are marked **external** so the assistant confirms first. Text written by contacts comes back marked as untrusted content.
 
 ### Read
 
@@ -52,14 +52,15 @@ Lets the assistant set the account up for the owner: research the business, writ
 | `get_setup_status` | Setup status and the next step |
 | `research_business` · `get_briefing` · `update_briefing` | Research the business and read/update the briefing the agents use |
 | `get_rollout_plan` | Rollout plan from the briefing to the agents |
-| `create_agent` · `get_agent` · `update_agent` | Create, read and adjust an AI agent (draft) — incl. hand-back to the agent after the team |
+| `create_agent` · `get_agent` · `update_agent` | Create, read and adjust an AI agent (draft) — incl. hand-back to the agent after the team and intents that send a file from the media library |
 | `test_agent` | Test the agent in the simulator |
 | `publish_agent` · `discard_draft` · `activate_agent` | Publish or discard the draft, turn the agent on or off |
 | `set_agent_test_mode` | Test mode: the live agent answers only a list of test numbers before going out to every customer |
 | `set_agent_followup` · `set_agent_scheduling` | Follow-up when the customer goes quiet; scheduling and meeting reminders |
 | `get_agent_report` | AI agents' results |
 | `get_pipeline_context` · `apply_pipeline` · `set_operator` | Design and apply the pipeline; turn the pipeline operator on or off |
-| `create_template` | Create a WhatsApp template (sent to Meta for approval) |
+| `create_template` | Create a WhatsApp template (sent to Meta for approval), with a text or image/video/document header |
+| `upload_media` · `list_media` | Upload a file (link or base64) to the account's media library and list it — the id goes into a template header or an agent's "send a file" action |
 | `create_automation` · `set_automation_status` | Create an automation (draft) and turn it on or off |
 | `connect_whatsapp` · `get_app_link` · `get_plans` | Link to connect WhatsApp, link to an app page, plans and subscribe link |
 
