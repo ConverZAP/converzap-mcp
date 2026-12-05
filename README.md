@@ -66,8 +66,9 @@ Lets the assistant set the account up for the owner: research the business, writ
 
 ## Requirements
 
-- A ConverZAP account on a plan that includes the public API.
-- Either an **API key** (`czk_live_…`) created in the app under **Settings → Public API**, or an account to sign in with via **OAuth**. Access is scoped to the member's role; on the free trial it is **read-only**.
+- A ConverZAP account. Reading works on every plan. Operating (sending messages, campaigns, contacts, deals, automations) needs a plan that includes the public API (Vendas or above).
+- On the **free trial** and on plans without the public API, the connection reads the account and can still **set up the WhatsApp AI agent**: build, test and publish the agent, with its briefing and pipeline. `whoami` tells which case applies (`read_only`, `setup_only`).
+- Either an **API key** (`czk_live_…`) created in the app under **Settings → Public API**, or an account to sign in with via **OAuth**. Access is always scoped to the member's role.
 
 ## Protocol
 
