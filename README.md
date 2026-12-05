@@ -2,6 +2,7 @@
 
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 ![WhatsApp official API](https://img.shields.io/badge/WhatsApp-official%20API-25D366)
+[![ConverZAP MCP connector](https://glama.ai/mcp/connectors/com.converzap/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.converzap/mcp)
 
 Connect AI assistants and agents (Claude, ChatGPT, Cursor, Cline, agent frameworks…) to **WhatsApp via ConverZAP** — the official WhatsApp Business Platform (Meta Cloud API), as a **Meta-verified Tech Provider**.
 
