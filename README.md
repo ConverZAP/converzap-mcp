@@ -4,7 +4,7 @@
 ![WhatsApp official API](https://img.shields.io/badge/WhatsApp-official%20API-25D366)
 [![ConverZAP MCP connector](https://glama.ai/mcp/connectors/com.converzap/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.converzap/mcp)
 
-Connect AI assistants and agents (Claude, ChatGPT, Cursor, Cline, agent frameworks…) to **WhatsApp via ConverZAP** — the official WhatsApp Business Platform (Meta Cloud API), as a **Meta-verified Tech Provider**.
+Connect AI assistants and agents (Claude, ChatGPT, Cursor, Cline, agent frameworks…) to **WhatsApp and Instagram via ConverZAP** — the official WhatsApp Business Platform (Meta Cloud API), as a **Meta-verified Tech Provider**: AI chatbot agents, shared inbox, Instagram DM and comment auto-reply, campaigns and sales pipeline.
 
 The server exposes a ConverZAP workspace as [MCP](https://modelcontextprotocol.io) tools: read and manage contacts, read conversations and send WhatsApp messages and approved templates, manage the CRM pipeline, run campaigns, enroll contacts into automations and read reports. Every tool runs through the [ConverZAP public API (v1)](https://developers.converzap.com) internally, so **every action honors the same permissions, scopes and rate limits as your account** — the connection never acts above the member's role.
 

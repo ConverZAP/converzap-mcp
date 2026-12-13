@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.converzap/mcp",
-  "title": "ConverZAP — WhatsApp (official API)",
-  "description": "WhatsApp CRM on the official Meta API: inbox, contacts, deals, campaigns, automations, AI agents.",
-  "version": "1.20.0",
+  "title": "ConverZAP — WhatsApp & Instagram CRM",
+  "description": "WhatsApp & Instagram CRM with AI agents: inbox, chatbot, comment auto-reply, campaigns, pipeline.",
+  "version": "1.20.1",
   "websiteUrl": "https://converzap.com/solucoes/mcp-whatsapp/",
   "repository": {
     "url": "https://github.com/ConverZAP/converzap-mcp",
